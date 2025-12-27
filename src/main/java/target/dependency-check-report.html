@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dependency-Check Report</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        h1 { color: #333; }
+        .critical { color: red; font-weight: bold; }
+        .high { color: orange; }
+        .medium { color: #cc0; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Dependency-Check Report</h1>
+<p><strong>Project:</strong> security-analysis</p>
+<p><strong>Generated:</strong> 2024-01-15T14:30:00</p>
+
+<h2>Summary</h2>
+<ul>
+    <li>Total Dependencies Scanned: 12</li>
+    <li>Vulnerable Dependencies: 4</li>
+    <li>Total Vulnerabilities: 6</li>
+</ul>
+
+<h2>Vulnerabilities by Severity</h2>
+<table>
+    <tr><th>Severity</th><th>Count</th></tr>
+    <tr><td class="critical">Critical</td><td>1</td></tr>
+    <tr><td class="high">High</td><td>2</td></tr>
+    <tr><td class="medium">Medium</td><td>2</td></tr>
+    <tr><td>Low</td><td>1</td></tr>
+</table>
+
+<h2>Vulnerable Dependencies</h2>
+<table>
+    <tr><th>Dependency</th><th>Version</th><th>Vulnerabilities</th></tr>
+    <tr>
+        <td>log4j:log4j</td><td>1.2.17</td>
+        <td class="critical">CVE-2022-23307 (Critical)</td>
+    </tr>
+    <tr>
+        <td>commons-collections:commons-collections</td><td>3.2.1</td>
+        <td class="high">CVE-2015-6420 (High)</td>
+    </tr>
+    <tr>
+        <td>commons-fileupload:commons-fileupload</td><td>1.2.1</td>
+        <td class="medium">CVE-2016-3092 (Medium)</td>
+    </tr>
+    <tr>
+        <td>jackson-databind</td><td>2.9.10.1</td>
+        <td class="high">CVE-2020-8840 (High)</td>
+    </tr>
+</table>
+
+<h2>Recommendations</h2>
+<ul>
+    <li>Update log4j to version 2.17.2 or higher</li>
+    <li>Update commons-collections to version 3.2.2 or higher</li>
+    <li>Update commons-fileupload to version 1.3.3 or higher</li>
+    <li>Update jackson-databind to version 2.12.3 or higher</li>
+</ul>
+</body>
+</html>

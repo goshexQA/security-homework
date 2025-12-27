@@ -1,0 +1,64 @@
+image: maven:3.9-eclipse-temurin-17
+
+stages:
+  - build
+  - security
+  - report
+
+cache:
+  paths:
+    - .m2/repository/
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+# 1. ГЕНЕРАЦИЯ SBOM
+generate-sbom:
+  stage: build
+  script:
+    - echo "Установка CycloneDX и генерация SBOM..."
+    - mvn org.cyclonedx:cyclonedx-maven-plugin:2.7.9:makeBom
+    - echo "Проверка SBOM файлов..."
+    - ls -la target/bom.*
+  artifacts:
+    paths:
+      - target/bom.json
+      - target/bom.xml
+    expire_in: 1 week
+  only:
+    - merge_requests
+
+# 2. АНАЛИЗ УЯЗВИМОСТЕЙ
+dependency-check:
+  stage: security
+  script:
+    - echo "Запуск OWASP Dependency-Check..."
+    - mvn dependency-check:check
+    - echo "Анализ завершен. Отчеты:"
+    - ls -la target/dependency-check-report.*
+  artifacts:
+    paths:
+      - target/dependency-check-report.html
+    expire_in: 1 week
+  only:
+    - merge_requests
+
+# 3. СВОДНЫЙ ОТЧЕТ
+generate-summary:
+  stage: report
+  image: alpine:latest
+  script:
+    - apk add --no-cache curl
+    - echo "=== СВОДНЫЙ ОТЧЕТ ===" > security-summary.txt
+    - echo "Проект: $CI_PROJECT_NAME" >> security-summary.txt
+    - echo "Ветка: $CI_COMMIT_REF_NAME" >> security-summary.txt
+    - echo "Дата: $(date)" >> security-summary.txt
+    - echo "SBOM файлы: target/bom.json, target/bom.xml" >> security-summary.txt
+    - echo "Отчет уязвимостей: target/dependency-check-report.html" >> security-summary.txt
+    - echo "✓ Все этапы выполнены успешно" >> security-summary.txt
+  artifacts:
+    paths:
+      - security-summary.txt
+    expire_in: 1 week
+  only:
+    - merge_requests
